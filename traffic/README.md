@@ -1,0 +1,6 @@
+- `-a` adres docelowy, `-rp` port docelowy
+- `-T TCP|UDP` protokół
+- `-C N` N pakietów/s, `-O N` średnio N pakietów/s (Poisson)
+- `-c B` rozmiar pakietu w bajtach
+- `-t`, `-d` czas trwania i opóźnienie startu w ms
+- `DNS`, `Telnet` gotowe modele ruchu, na końcu linii

@@ -1,0 +1,11 @@
+sh mkdir -p logs
+pingall
+h1 ITGRecv -l logs/recv_h1.log > /dev/null 2>&1 &
+h2 ITGRecv -l logs/recv_h2.log > /dev/null 2>&1 &
+h3 ITGRecv -l logs/recv_h3.log > /dev/null 2>&1 &
+h4 ITGRecv -l logs/recv_h4.log > /dev/null 2>&1 &
+sh sleep 1
+h1 ITGSend traffic/h1.flows -l logs/send_h1.log > logs/send_h1.txt 2>&1 &
+h2 ITGSend traffic/h2.flows -l logs/send_h2.log > logs/send_h2.txt 2>&1 &
+h3 ITGSend traffic/h3.flows -l logs/send_h3.log > logs/send_h3.txt 2>&1 &
+h4 ITGSend traffic/h4.flows -l logs/send_h4.log > logs/send_h4.txt 2>&1 &
