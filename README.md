@@ -9,3 +9,23 @@
 ## Diagram sieci użytej w naszym projekcie
 
 ![Diagram sieci](diagram_sieci.png)
+
+## Uruchomienie
+
+Na floodlight VM (Mininet 2.2.1, Python 2.7):
+
+```bash
+sudo python run_network.py
+```
+
+Na razie bez kontrolera SDN: przełączniki to mosty OVS ze STP, więc po starcie trzeba poczekać ok. 30 s. Potem ruszy ruch i otworzy się CLI Mininetu.
+
+## Ruch
+
+Ruch generuje [D-ITG](https://traffic-arclab.github.io/topics/application-traffic-generation-2.html#tools). Przepływy wysyłane przez każdy host są w plikach `traffic/hN.flows`, po jednym w linii, np. `-a 10.0.0.2 -rp 10102 -T TCP -C 500 -c 1460 -t 40000 -d 10000` (adres, port, protokół, pakiety/s, bajty na pakiet, czas trwania i opóźnienie startu w ms).
+
+Wyniki (opóźnienie, jitter, straty) po zakończeniu ruchu:
+
+```bash
+ITGDec logs/recv_h2.log
+```
